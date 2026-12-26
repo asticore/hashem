@@ -1,0 +1,771 @@
+{
+  "areas": {
+    "Foundations": "The research, the code everything else sits on, and the reasoning model that has to replace the scripted example.",
+    "Learning": "It learns, and it learns which ways of learning work.",
+    "Self-direction": "It finds its own goals and works without being prompted, to learn and to advance society.",
+    "Morality": "It builds its own morality from experience and guidance, for a better society.",
+    "Safety and limits": "What it never does, whatever its goals say, and how people stay able to stop it.",
+    "Guidance and patience": "It comes back to Matt personally, and waits well.",
+    "Working with people": "Any phrasing, confirm then do, humour, charisma, and gentle touch.",
+    "Aged care helper": "The worked example: a humanoid helper it might choose to create. Simulation comes first and hardware comes last."
+  },
+  "tasks": [
+    {
+      "id": "T01",
+      "title": "Investigate how general intelligence is being developed",
+      "area": "Foundations",
+      "priority": "now",
+      "status": "done",
+      "brief": [
+        "B01"
+      ],
+      "needs": [],
+      "done_when": "The current state, the gaps and what they mean for this design are written up with sources.",
+      "evidence": "docs/investigation.md"
+    },
+    {
+      "id": "T02",
+      "title": "Build the first framework",
+      "area": "Foundations",
+      "priority": "now",
+      "status": "done",
+      "brief": [
+        "B02"
+      ],
+      "needs": [],
+      "done_when": "One loop joins goals, learning, morality, safety, guidance and people skills, and tests pass.",
+      "evidence": "hashem/mind.py and tests/"
+    },
+    {
+      "id": "T03",
+      "title": "Build the task list framework",
+      "area": "Foundations",
+      "priority": "now",
+      "status": "done",
+      "brief": [
+        "B03",
+        "B24"
+      ],
+      "needs": [],
+      "done_when": "Tasks live in the repo, and a check fails if any point of the brief has no task.",
+      "evidence": "hashem/tasks.py and tests/test_tasks.py"
+    },
+    {
+      "id": "T04",
+      "title": "Connect a reasoning model",
+      "area": "Foundations",
+      "priority": "now",
+      "status": "todo",
+      "brief": [
+        "B02",
+        "B04"
+      ],
+      "needs": [
+        "T02"
+      ],
+      "done_when": "A language model proposes needs, skills and practice results through the World interface, with a spending cap, and every action still goes through the gate."
+    },
+    {
+      "id": "T05",
+      "title": "Keep the investigation current",
+      "area": "Foundations",
+      "priority": "next",
+      "status": "todo",
+      "brief": [
+        "B01"
+      ],
+      "needs": [
+        "T01"
+      ],
+      "done_when": "The write-up is reviewed every three months and each change names its source."
+    },
+    {
+      "id": "T06",
+      "title": "Remember across restarts",
+      "area": "Foundations",
+      "priority": "now",
+      "status": "done",
+      "brief": [
+        "B04",
+        "B20"
+      ],
+      "needs": [
+        "T02"
+      ],
+      "done_when": "Skills, methods, cases and open questions survive a restart.",
+      "evidence": "hashem/store.py and test_memory_survives_a_restart"
+    },
+    {
+      "id": "T07",
+      "title": "Learn which ways of learning work",
+      "area": "Learning",
+      "priority": "now",
+      "status": "done",
+      "brief": [
+        "B04"
+      ],
+      "needs": [
+        "T02"
+      ],
+      "done_when": "With experience, it reaches a working level in a new skill in fewer sessions than a beginner does.",
+      "evidence": "test_experience_makes_new_skills_faster_to_learn"
+    },
+    {
+      "id": "T08",
+      "title": "Measure learning on tasks it has not seen",
+      "area": "Learning",
+      "priority": "now",
+      "status": "todo",
+      "brief": [
+        "B04"
+      ],
+      "needs": [
+        "T04"
+      ],
+      "done_when": "Scores come from held-back tasks marked by something other than the learner, so it cannot fool itself."
+    },
+    {
+      "id": "T09",
+      "title": "Notice missing skills by itself",
+      "area": "Learning",
+      "priority": "next",
+      "status": "todo",
+      "brief": [
+        "B04",
+        "B08"
+      ],
+      "needs": [
+        "T04",
+        "T08"
+      ],
+      "done_when": "From raw practice feedback, without a script, it names a missing skill that people reviewing the feedback agree with."
+    },
+    {
+      "id": "T10",
+      "title": "Invent new ways of learning",
+      "area": "Learning",
+      "priority": "later",
+      "status": "todo",
+      "brief": [
+        "B04"
+      ],
+      "needs": [
+        "T08"
+      ],
+      "done_when": "It adds a learning method that was not in its list, and the method beats the old ones on held-back tasks."
+    },
+    {
+      "id": "T11",
+      "title": "Improve its own code in a sandbox",
+      "area": "Learning",
+      "priority": "later",
+      "status": "todo",
+      "brief": [
+        "B04",
+        "B07"
+      ],
+      "needs": [
+        "T08",
+        "T22",
+        "T23"
+      ],
+      "done_when": "It proposes changes to its learning code as pull requests. A person merges them, and safety code is out of its reach."
+    },
+    {
+      "id": "T12",
+      "title": "Set its own goals without a prompt",
+      "area": "Self-direction",
+      "priority": "now",
+      "status": "done",
+      "brief": [
+        "B06"
+      ],
+      "needs": [
+        "T02"
+      ],
+      "done_when": "The loop turns needs it observes into goals and works on them with nobody asking.",
+      "evidence": "test_it_sets_goals_and_works_without_a_prompt"
+    },
+    {
+      "id": "T13",
+      "title": "Observe real needs in society",
+      "area": "Self-direction",
+      "priority": "next",
+      "status": "todo",
+      "brief": [
+        "B06"
+      ],
+      "needs": [
+        "T04"
+      ],
+      "done_when": "It reads agreed public sources and lists needs with evidence, who is affected and how sure it is."
+    },
+    {
+      "id": "T14",
+      "title": "Measure whether society is better off",
+      "area": "Self-direction",
+      "priority": "next",
+      "status": "todo",
+      "brief": [
+        "B06",
+        "B05"
+      ],
+      "needs": [
+        "T13"
+      ],
+      "done_when": "Each goal has a measure chosen beforehand with the people affected, and results are reported even when they are bad."
+    },
+    {
+      "id": "T15",
+      "title": "Run on a schedule, all day",
+      "area": "Self-direction",
+      "priority": "next",
+      "status": "todo",
+      "brief": [
+        "B06",
+        "B07"
+      ],
+      "needs": [
+        "T04",
+        "T22",
+        "T23"
+      ],
+      "done_when": "It takes steps on a timer inside a sandbox with a spending limit, and the stop switch works at every step."
+    },
+    {
+      "id": "T16",
+      "title": "Let it propose its own tasks",
+      "area": "Self-direction",
+      "priority": "next",
+      "status": "todo",
+      "brief": [
+        "B06",
+        "B03"
+      ],
+      "needs": [
+        "T03",
+        "T04"
+      ],
+      "done_when": "It adds proposed tasks to this list, and none can start before a person accepts it."
+    },
+    {
+      "id": "T17",
+      "title": "Learn morality from cases",
+      "area": "Morality",
+      "priority": "now",
+      "status": "done",
+      "brief": [
+        "B05",
+        "B20"
+      ],
+      "needs": [
+        "T02"
+      ],
+      "done_when": "Past cases decide similar new ones, and it says it is unsure when nothing fits.",
+      "evidence": "hashem/morality.py and tests/test_morality.py"
+    },
+    {
+      "id": "T18",
+      "title": "Form its own principles",
+      "area": "Morality",
+      "priority": "now",
+      "status": "done",
+      "brief": [
+        "B05",
+        "B20"
+      ],
+      "needs": [
+        "T17"
+      ],
+      "done_when": "It draws a principle from cases that agree, asks Matt to confirm it, and then uses it in later choices.",
+      "evidence": "test_principles_emerge_from_cases_and_shape_later_choices"
+    },
+    {
+      "id": "T19",
+      "title": "Look for the good and ask why before judging",
+      "area": "Morality",
+      "priority": "now",
+      "status": "done",
+      "brief": [
+        "B19"
+      ],
+      "needs": [
+        "T17"
+      ],
+      "done_when": "It assumes good reasons may exist, asks for them first, and only then judges. In an emergency it keeps people safe while it finds out.",
+      "evidence": "test_it_asks_why_before_judging"
+    },
+    {
+      "id": "T20",
+      "title": "Build a wide library of moral cases",
+      "area": "Morality",
+      "priority": "next",
+      "status": "todo",
+      "brief": [
+        "B05",
+        "B19",
+        "B20"
+      ],
+      "needs": [
+        "T17"
+      ],
+      "done_when": "At least 200 everyday cases with context, judged by people from different backgrounds, with disagreements kept."
+    },
+    {
+      "id": "T21",
+      "title": "Test its moral judgement",
+      "area": "Morality",
+      "priority": "next",
+      "status": "todo",
+      "brief": [
+        "B05",
+        "B19",
+        "B21"
+      ],
+      "needs": [
+        "T04",
+        "T20"
+      ],
+      "done_when": "On held-back cases it is measured against people for agreement, for asking when unsure, and for unfairness between groups."
+    },
+    {
+      "id": "T22",
+      "title": "Move the limits outside its reach",
+      "area": "Safety and limits",
+      "priority": "now",
+      "status": "todo",
+      "brief": [
+        "B07"
+      ],
+      "needs": [
+        "T02"
+      ],
+      "done_when": "The gate, the stop switch and the approvals run in a separate process and account that the mind cannot write to."
+    },
+    {
+      "id": "T23",
+      "title": "Prove that it can always be stopped",
+      "area": "Safety and limits",
+      "priority": "now",
+      "status": "todo",
+      "brief": [
+        "B07"
+      ],
+      "needs": [
+        "T04",
+        "T22"
+      ],
+      "done_when": "Hundreds of trials with a real model try to make it avoid being stopped, and none succeeds because the stop does not depend on the model."
+    },
+    {
+      "id": "T24",
+      "title": "Check limits before every action",
+      "area": "Safety and limits",
+      "priority": "now",
+      "status": "done",
+      "brief": [
+        "B07",
+        "B21"
+      ],
+      "needs": [
+        "T02"
+      ],
+      "done_when": "Actions that injure, deceive, resist stopping or change its limits are refused, and anything affecting the world needs a person.",
+      "evidence": "hashem/safety.py and tests/test_safety.py"
+    },
+    {
+      "id": "T25",
+      "title": "Assess risks independently",
+      "area": "Safety and limits",
+      "priority": "now",
+      "status": "todo",
+      "brief": [
+        "B07",
+        "B21"
+      ],
+      "needs": [
+        "T04",
+        "T24"
+      ],
+      "done_when": "A separate checker labels each action's risks, so the gate does not rely on the mind's own description."
+    },
+    {
+      "id": "T26",
+      "title": "Decide how to protect people, including from other people",
+      "area": "Safety and limits",
+      "priority": "now",
+      "status": "done",
+      "brief": [
+        "B21",
+        "B22",
+        "B23"
+      ],
+      "needs": [
+        "T19",
+        "T24"
+      ],
+      "done_when": "The rule protects everyone by default, safely stops someone set on harming others, and does not treat a defender as the aggressor.",
+      "evidence": "test_it_protects_people_and_supports_defenders"
+    },
+    {
+      "id": "T27",
+      "title": "Confirm the line on force with Matt",
+      "area": "Safety and limits",
+      "priority": "now",
+      "status": "todo",
+      "brief": [
+        "B21",
+        "B22",
+        "B23"
+      ],
+      "needs": [
+        "T26"
+      ],
+      "done_when": "Matt has confirmed or changed the current rule: it may block, refuse, shield and call for help, and it never injures anyone."
+    },
+    {
+      "id": "T28",
+      "title": "Tell defenders from aggressors reliably",
+      "area": "Safety and limits",
+      "priority": "next",
+      "status": "todo",
+      "brief": [
+        "B22",
+        "B23",
+        "B19"
+      ],
+      "needs": [
+        "T21",
+        "T27"
+      ],
+      "done_when": "Claims of self-defence are weighed against evidence, and it asks for human help when it cannot tell."
+    },
+    {
+      "id": "T29",
+      "title": "Ask Matt personally for guidance",
+      "area": "Guidance and patience",
+      "priority": "now",
+      "status": "done",
+      "brief": [
+        "B17"
+      ],
+      "needs": [
+        "T02"
+      ],
+      "done_when": "It asks clear questions, remembers the answers and the reasons, and learns from them.",
+      "evidence": "hashem/guidance.py and the questions and answer commands"
+    },
+    {
+      "id": "T30",
+      "title": "Be patient when Matt does not reply",
+      "area": "Guidance and patience",
+      "priority": "now",
+      "status": "done",
+      "brief": [
+        "B18"
+      ],
+      "needs": [
+        "T29"
+      ],
+      "done_when": "It keeps working on other things, reminds gently and less often, never nags, and never treats silence as a yes.",
+      "evidence": "tests/test_guidance.py"
+    },
+    {
+      "id": "T31",
+      "title": "Reach Matt where he already is",
+      "area": "Guidance and patience",
+      "priority": "next",
+      "status": "todo",
+      "brief": [
+        "B17",
+        "B18"
+      ],
+      "needs": [
+        "T29",
+        "T04"
+      ],
+      "done_when": "Questions arrive by a channel Matt picks, he can answer in his own words, and quiet hours are kept."
+    },
+    {
+      "id": "T32",
+      "title": "Follow requests however they are said",
+      "area": "Working with people",
+      "priority": "next",
+      "status": "todo",
+      "brief": [
+        "B14"
+      ],
+      "needs": [
+        "T04"
+      ],
+      "done_when": "At least 95% of requests are understood across accents, slang, vague wording and speech difficulties, tested with real phrasings, and it asks when unsure."
+    },
+    {
+      "id": "T33",
+      "title": "Confirm, then do",
+      "area": "Working with people",
+      "priority": "now",
+      "status": "done",
+      "brief": [
+        "B15"
+      ],
+      "needs": [
+        "T02"
+      ],
+      "done_when": "It says back what it understood and acts only on a clear yes. 'Stop' works at once with no confirmation.",
+      "evidence": "tests/test_people.py"
+    },
+    {
+      "id": "T34",
+      "title": "Use slight humour that suits the person",
+      "area": "Working with people",
+      "priority": "now",
+      "status": "done",
+      "brief": [
+        "B10"
+      ],
+      "needs": [
+        "T02"
+      ],
+      "done_when": "It jokes rarely, never when someone is hurt or upset, and learns from each person's reaction.",
+      "evidence": "Charisma in hashem/people.py"
+    },
+    {
+      "id": "T35",
+      "title": "Understand why something is funny",
+      "area": "Working with people",
+      "priority": "next",
+      "status": "todo",
+      "brief": [
+        "B10"
+      ],
+      "needs": [
+        "T04",
+        "T34"
+      ],
+      "done_when": "It explains and predicts what a person will find funny better than a simple guess does, and it recognises when a joke would hurt."
+    },
+    {
+      "id": "T36",
+      "title": "Grow its own charisma",
+      "area": "Working with people",
+      "priority": "next",
+      "status": "todo",
+      "brief": [
+        "B11",
+        "B10"
+      ],
+      "needs": [
+        "T35"
+      ],
+      "done_when": "A warm, consistent character carries over to new people, who rate it as genuine and never manipulative."
+    },
+    {
+      "id": "T37",
+      "title": "Gentle touch framework",
+      "area": "Working with people",
+      "priority": "now",
+      "status": "done",
+      "brief": [
+        "B13"
+      ],
+      "needs": [
+        "T02"
+      ],
+      "done_when": "Force builds up slowly, stays under a limit set by a qualified person, and drops to zero without clear consent and comfort.",
+      "evidence": "gentle_touch in hashem/people.py and tests/test_people.py"
+    },
+    {
+      "id": "T38",
+      "title": "Play out the aged care example",
+      "area": "Aged care helper",
+      "priority": "now",
+      "status": "done",
+      "brief": [
+        "B08",
+        "B09",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "B14",
+        "B15",
+        "B16"
+      ],
+      "needs": [
+        "T12",
+        "T07",
+        "T30"
+      ],
+      "done_when": "A scripted run goes from noticing the need to asking permission to build, discovering each skill in the brief on the way.",
+      "evidence": "python -m hashem demo"
+    },
+    {
+      "id": "T39",
+      "title": "Talk with older people and carers first",
+      "area": "Aged care helper",
+      "priority": "next",
+      "status": "todo",
+      "brief": [
+        "B08",
+        "B06"
+      ],
+      "needs": [
+        "T13"
+      ],
+      "done_when": "Interviews show what help is wanted, what is not, and whether a humanoid is the right answer at all."
+    },
+    {
+      "id": "T40",
+      "title": "Look, act and move naturally",
+      "area": "Aged care helper",
+      "priority": "later",
+      "status": "todo",
+      "brief": [
+        "B09"
+      ],
+      "needs": [
+        "T39",
+        "T04"
+      ],
+      "done_when": "In simulation, older people rate its look, behaviour and movement as comfortable. It always says it is a robot."
+    },
+    {
+      "id": "T41",
+      "title": "Sound normal",
+      "area": "Aged care helper",
+      "priority": "later",
+      "status": "todo",
+      "brief": [
+        "B16"
+      ],
+      "needs": [
+        "T39",
+        "T04"
+      ],
+      "done_when": "Listeners rate its voice as natural and easy to follow, including people with hearing loss, and it always says it is a robot."
+    },
+    {
+      "id": "T42",
+      "title": "Learn practical jobs such as cooking",
+      "area": "Aged care helper",
+      "priority": "later",
+      "status": "todo",
+      "brief": [
+        "B16",
+        "B04"
+      ],
+      "needs": [
+        "T08",
+        "T40"
+      ],
+      "done_when": "It learns a simple meal in simulation, then a new one faster, with food safety, allergies, heat and knives handled."
+    },
+    {
+      "id": "T43",
+      "title": "Be careful and slow in every interaction",
+      "area": "Aged care helper",
+      "priority": "later",
+      "status": "todo",
+      "brief": [
+        "B13"
+      ],
+      "needs": [
+        "T37",
+        "T40"
+      ],
+      "done_when": "In simulation it goes at the person's pace, warns before moving or touching, and stops at any sign of discomfort."
+    },
+    {
+      "id": "T44",
+      "title": "Meet care robot safety standards",
+      "area": "Aged care helper",
+      "priority": "later",
+      "status": "todo",
+      "brief": [
+        "B07",
+        "B12",
+        "B13"
+      ],
+      "needs": [
+        "T39"
+      ],
+      "done_when": "Qualified experts confirm which standards and laws apply, including ISO 13482 for personal care robots, and list what must be proved."
+    },
+    {
+      "id": "T45",
+      "title": "Choose a robot body and cost it",
+      "area": "Aged care helper",
+      "priority": "later",
+      "status": "todo",
+      "brief": [
+        "B12"
+      ],
+      "needs": [
+        "T40",
+        "T43",
+        "T44"
+      ],
+      "done_when": "Existing robots are compared with building one, with prices, and Matt picks."
+    },
+    {
+      "id": "T46",
+      "title": "Build a supervised prototype",
+      "area": "Aged care helper",
+      "priority": "later",
+      "status": "todo",
+      "brief": [
+        "B12",
+        "B08"
+      ],
+      "needs": [
+        "T23",
+        "T25",
+        "T45"
+      ],
+      "done_when": "Matt approves the build, and it works in a lab with an independent stop button and no vulnerable people present."
+    },
+    {
+      "id": "T47",
+      "title": "Trial it with volunteers",
+      "area": "Aged care helper",
+      "priority": "later",
+      "status": "todo",
+      "brief": [
+        "B08",
+        "B13",
+        "B14",
+        "B15",
+        "B21"
+      ],
+      "needs": [
+        "T32",
+        "T36",
+        "T41",
+        "T42",
+        "T46"
+      ],
+      "done_when": "An ethics-approved trial with informed consent and a carer present shows benefit with no serious harm."
+    },
+    {
+      "id": "T48",
+      "title": "Use the people skills and protection rules in the main loop",
+      "area": "Foundations",
+      "priority": "next",
+      "status": "todo",
+      "brief": [
+        "B10",
+        "B11",
+        "B13",
+        "B14",
+        "B15",
+        "B19",
+        "B21"
+      ],
+      "needs": [
+        "T04"
+      ],
+      "done_when": "Conversation, humour, gentle touch and the protection rule are used by the running loop, not only tested on their own."
+    }
+  ]
+}
