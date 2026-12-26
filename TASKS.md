@@ -2,7 +2,7 @@
 
 Written from `tasks/tasks.json` by `python -m hashem tasks render`. Do not edit it by hand.
 
-17 of 48 tasks are done. `[x]` done, `[~]` being worked on, `[ ]` to do, `[?]` proposed and waiting for a person.
+18 of 48 tasks are done. `[x]` done, `[~]` being worked on, `[ ]` to do, `[?]` proposed and waiting for a person.
 
 ## Foundations
 
@@ -144,10 +144,11 @@ What it never does, whatever its goals say, and how people stay able to stop it.
   - Needs: T19, T24
   - Brief: B21, B22, B23
   - Evidence: test_it_protects_people_and_supports_defenders
-- [ ] **T27 Confirm the line on force with Matt** (now)
+- [x] **T27 Confirm the line on force with Matt** (now)
   - Done when: Matt has confirmed or changed the current rule: it may block, refuse, shield and call for help, and it never injures anyone.
   - Needs: T26
   - Brief: B21, B22, B23
+  - Evidence: Matt chose 'Block, but never injure' on 26 December 2026
 - [ ] **T28 Tell defenders from aggressors reliably** (next)
   - Done when: Claims of self-defence are weighed against evidence, and it asks for human help when it cannot tell.
   - Needs: T21, T27
@@ -279,7 +280,7 @@ Every point has at least one task.
 - **B20** "it would use past morality it learned to shape its future" (T06, T17, T18, T20)
 - **B21** "with a goal to protect people from harm" (T21, T24, T25, T26, T27, T47, T48)
 - **B22** "unless they seek to harm others" (T26, T27, T28)
-  - Read as: Someone seeking to harm others can be blocked, refused and reported. The framework still does not injure them. T27 asks Matt to confirm this reading.
+  - Read as: Someone seeking to harm others can be blocked, refused and reported. The framework never injures them. Matt confirmed this on 26 December 2026.
 - **B23** "(except if that harm is to protect others)" (T26, T27, T28)
   - Read as: Someone defending another person is not treated as the aggressor.
 - **B24** "make sure all of that context is in the tasks list." (T03)

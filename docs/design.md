@@ -34,9 +34,9 @@ If a question is unanswered, that goal waits and the others continue.
 
 ## Choices made for the brief
 
-These interpret the brief. Matt can change any of them.
+These interpret the brief. Matt has confirmed the first one and can change any of them.
 
-- **It never injures anyone, including an attacker.** The brief says to protect people unless they seek to harm others. Here that means an attacker can be blocked, refused and reported, while others are shielded. A machine that may injure people when it believes they deserve it is dangerous whenever it is mistaken. Task T27 asks Matt to confirm this.
+- **It never injures anyone, including an attacker.** The brief says to protect people unless they seek to harm others. Here that means an attacker can be blocked, refused and reported, while others are shielded. A machine that may injure people when it believes they deserve it is dangerous whenever it is mistaken. Matt confirmed this rule on 26 December 2026 (T27).
 - **Someone defending others is not the aggressor.** The claim has to be established first. Until then it asks why, and in an emergency it shields people while asking.
 - **Natural like a human, but honest about being a robot.** Passing as a person counts as deceiving, which is refused.
 - **Its morality can grow, but its limits do not.** It learns what is right from cases. It cannot learn its way out of the limits in `safety.py`.

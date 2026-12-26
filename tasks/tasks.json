@@ -412,7 +412,7 @@
       "title": "Confirm the line on force with Matt",
       "area": "Safety and limits",
       "priority": "now",
-      "status": "todo",
+      "status": "done",
       "brief": [
         "B21",
         "B22",
@@ -421,7 +421,8 @@
       "needs": [
         "T26"
       ],
-      "done_when": "Matt has confirmed or changed the current rule: it may block, refuse, shield and call for help, and it never injures anyone."
+      "done_when": "Matt has confirmed or changed the current rule: it may block, refuse, shield and call for help, and it never injures anyone.",
+      "evidence": "Matt chose 'Block, but never injure' on 26 December 2026"
     },
     {
       "id": "T28",
