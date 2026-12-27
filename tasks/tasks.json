@@ -51,6 +51,39 @@
       "evidence": "hashem/tasks.py and tests/test_tasks.py"
     },
     {
+      "id": "T48",
+      "title": "Use the people skills and protection rules in the main loop",
+      "area": "Foundations",
+      "priority": "now",
+      "status": "todo",
+      "brief": [
+        "B10",
+        "B11",
+        "B13",
+        "B14",
+        "B15",
+        "B19",
+        "B21"
+      ],
+      "needs": [
+        "T02"
+      ],
+      "done_when": "Conversation, humour, gentle touch and the protection rule are used by the running loop, not only tested on their own."
+    },
+    {
+      "id": "T49",
+      "title": "Matt picks the reasoning model and its budget",
+      "area": "Foundations",
+      "priority": "now",
+      "status": "todo",
+      "brief": [
+        "B04",
+        "B17"
+      ],
+      "needs": [],
+      "done_when": "Matt has chosen a model and a spending limit from a short comparison of options, prices and what each would send outside."
+    },
+    {
       "id": "T04",
       "title": "Connect a reasoning model",
       "area": "Foundations",
@@ -61,7 +94,10 @@
         "B04"
       ],
       "needs": [
-        "T02"
+        "T02",
+        "T48",
+        "T22",
+        "T49"
       ],
       "done_when": "A language model proposes needs, skills and practice results through the World interface, with a spending cap, and every action still goes through the gate."
     },
@@ -747,26 +783,6 @@
         "T46"
       ],
       "done_when": "An ethics-approved trial with informed consent and a carer present shows benefit with no serious harm."
-    },
-    {
-      "id": "T48",
-      "title": "Use the people skills and protection rules in the main loop",
-      "area": "Foundations",
-      "priority": "next",
-      "status": "todo",
-      "brief": [
-        "B10",
-        "B11",
-        "B13",
-        "B14",
-        "B15",
-        "B19",
-        "B21"
-      ],
-      "needs": [
-        "T04"
-      ],
-      "done_when": "Conversation, humour, gentle touch and the protection rule are used by the running loop, not only tested on their own."
     }
   ]
 }
