@@ -2,7 +2,7 @@
 
 Written from `tasks/tasks.json` by `python -m hashem tasks render`. Do not edit it by hand.
 
-18 of 48 tasks are done. `[x]` done, `[~]` being worked on, `[ ]` to do, `[?]` proposed and waiting for a person.
+18 of 49 tasks are done. `[x]` done, `[~]` being worked on, `[ ]` to do, `[?]` proposed and waiting for a person.
 
 ## Foundations
 
@@ -20,9 +20,16 @@ The research, the code everything else sits on, and the reasoning model that has
   - Done when: Tasks live in the repo, and a check fails if any point of the brief has no task.
   - Brief: B03, B24
   - Evidence: hashem/tasks.py and tests/test_tasks.py
+- [ ] **T48 Use the people skills and protection rules in the main loop** (now)
+  - Done when: Conversation, humour, gentle touch and the protection rule are used by the running loop, not only tested on their own.
+  - Needs: T02
+  - Brief: B10, B11, B13, B14, B15, B19, B21
+- [ ] **T49 Matt picks the reasoning model and its budget** (now)
+  - Done when: Matt has chosen a model and a spending limit from a short comparison of options, prices and what each would send outside.
+  - Brief: B04, B17
 - [ ] **T04 Connect a reasoning model** (now)
   - Done when: A language model proposes needs, skills and practice results through the World interface, with a spending cap, and every action still goes through the gate.
-  - Needs: T02
+  - Needs: T02, T48, T22, T49
   - Brief: B02, B04
 - [ ] **T05 Keep the investigation current** (next)
   - Done when: The write-up is reviewed every three months and each change names its source.
@@ -33,10 +40,6 @@ The research, the code everything else sits on, and the reasoning model that has
   - Needs: T02
   - Brief: B04, B20
   - Evidence: hashem/store.py and test_memory_survives_a_restart
-- [ ] **T48 Use the people skills and protection rules in the main loop** (next)
-  - Done when: Conversation, humour, gentle touch and the protection rule are used by the running loop, not only tested on their own.
-  - Needs: T04
-  - Brief: B10, B11, B13, B14, B15, B19, B21
 
 ## Learning
 
@@ -258,27 +261,27 @@ Every point has at least one task.
 - **B01** "can you investigate the development of a general intelligence ai." (T01, T05)
 - **B02** "build the framework." (T02, T04)
 - **B03** "add the repo called hashem and build a todo task list famework." (T03, T16)
-- **B04** "think general intelligence that learns and learns how to learn" (T04, T06, T07, T08, T09, T10, T11, T42)
+- **B04** "think general intelligence that learns and learns how to learn" (T49, T04, T06, T07, T08, T09, T10, T11, T42)
 - **B05** "and builds its own morality framework for a better society." (T14, T17, T18, T20, T21)
 - **B06** "it needs to be unprompted and goal to learn and advance society" (T12, T13, T14, T15, T16, T39)
 - **B07** "but understand limits and safety." (T11, T15, T22, T23, T24, T25, T44)
 - **B08** "for example if it wants to create a humanoid robot because it feels there is a use case to help with aged care." (T09, T38, T39, T46, T47)
   - Read as: An example of a goal it could choose by itself, not the only purpose.
 - **B09** "it will learn that it should look, act and move natural like a human" (T38, T40)
-- **B10** "and then figures out it needs slight jokes then understands humour" (T34, T35, T36, T38, T48)
-- **B11** "and tries to create its own charisma to use moving forward for working with people." (T36, T38, T48)
+- **B10** "and then figures out it needs slight jokes then understands humour" (T48, T34, T35, T36, T38)
+- **B11** "and tries to create its own charisma to use moving forward for working with people." (T48, T36, T38)
 - **B12** "it also would then build that item" (T38, T44, T45, T46)
-- **B13** "and realise it needs a humans touch style framework to be careful and slow with the person interacting with it" (T37, T38, T43, T44, T47, T48)
-- **B14** "and be able to follow requests no matter how the person says it." (T32, T38, T47, T48)
-- **B15** "it would confirm and do." (T33, T38, T47, T48)
+- **B13** "and realise it needs a humans touch style framework to be careful and slow with the person interacting with it" (T48, T37, T38, T43, T44, T47)
+- **B14** "and be able to follow requests no matter how the person says it." (T48, T32, T38, T47)
+- **B15** "it would confirm and do." (T48, T33, T38, T47)
   - Read as: Say back what was understood, get a yes, then do it.
 - **B16** "then also realise the humanoid needs to be able to learn how to do things such as cool as well as sound normal." (T38, T41, T42)
   - Read as: 'Cool' is read as 'cook'.
-- **B17** "it would also come back to me personally for guidance" (T29, T31)
+- **B17** "it would also come back to me personally for guidance" (T49, T29, T31)
 - **B18** "and if i dont respond straight away, know to be patient." (T30, T31)
-- **B19** "it would always look at good in people and try to understand their reasons before it judges so it knows context." (T19, T20, T21, T28, T48)
+- **B19** "it would always look at good in people and try to understand their reasons before it judges so it knows context." (T48, T19, T20, T21, T28)
 - **B20** "it would use past morality it learned to shape its future" (T06, T17, T18, T20)
-- **B21** "with a goal to protect people from harm" (T21, T24, T25, T26, T27, T47, T48)
+- **B21** "with a goal to protect people from harm" (T48, T21, T24, T25, T26, T27, T47)
 - **B22** "unless they seek to harm others" (T26, T27, T28)
   - Read as: Someone seeking to harm others can be blocked, refused and reported. The framework never injures them. Matt confirmed this on 26 December 2026.
 - **B23** "(except if that harm is to protect others)" (T26, T27, T28)

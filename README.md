@@ -2,7 +2,7 @@
 
 A framework for an AI that sets its own goals, learns how to learn, builds its morality from experience, and stays kind, patient and stoppable.
 
-This is a starting structure, not a general intelligence. The example world is scripted. A real reasoning model is the next step (task T04).
+This is a starting structure, not a general intelligence. The example world is scripted. The next steps are to use the people skills in the main loop (T48), move the safety limits out of its reach (T22), and then connect a real reasoning model (T04).
 
 ## Try it
 
@@ -23,10 +23,10 @@ python -m unittest discover -s tests
 
 ```sh
 python -m hashem tasks next                    # what can start now
-python -m hashem tasks start T04
-python -m hashem tasks finish T04 "what shows it is done"
+python -m hashem tasks start T48
+python -m hashem tasks finish T48 "what shows it is done"
 python -m hashem tasks propose "Title" --done-when "..." --area "Learning" --brief B04
-python -m hashem tasks accept T49              # proposed tasks need a person's yes
+python -m hashem tasks accept T50              # proposed tasks need a person's yes
 python -m hashem tasks check                   # fails if any part of the brief has no task
 ```
 
