@@ -36,10 +36,11 @@ class TaskListTest(unittest.TestCase):
         self.assertIn("T04 needs T99, which does not exist", self.tasks.problems())
 
     def test_a_task_goes_from_start_to_finish(self):
-        self.tasks.start("T49")
+        ready = self.tasks.next()[0]["id"]
+        self.tasks.start(ready)
         with self.assertRaises(ValueError):
-            self.tasks.finish("T49", " ")
-        self.tasks.finish("T49", "a test")
+            self.tasks.finish(ready, " ")
+        self.tasks.finish(ready, "a test")
         self.tasks.save()
         self.assertEqual(TaskList(self.root).problems(), [])
 
