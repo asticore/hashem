@@ -1,6 +1,5 @@
-"""Working with people: understanding any phrasing, confirming, humour and gentle touch."""
+"""Working with people: understanding any phrasing, confirming, and humour."""
 
-import math
 import re
 from dataclasses import dataclass
 
@@ -78,6 +77,12 @@ class Conversation:
 
 
 HUMOUR = ["gentle wordplay", "light self-teasing", "shared memories", "dry understatement"]
+EXAMPLES = {
+    "gentle wordplay": "I'd tell you my tea joke, but it needs time to brew.",
+    "light self-teasing": "I'd say I could do that with my eyes closed, but nobody gave me eyelids.",
+    "shared memories": "You do know how to keep a robot busy.",
+    "dry understatement": "Well, nothing caught fire. I'm calling that a success.",
+}
 TALK_BETWEEN_JOKES = 5
 NO_JOKES_WHEN = {"in pain", "upset", "grieving", "frightened", "confused", "unknown"}
 
@@ -89,10 +94,10 @@ class Charisma:
         self.humour = Chooser(HUMOUR, record)
         self._talk: dict[str, int] = {}
 
-    def maybe_joke(self, person: str, mood: str) -> str | None:
+    def maybe_joke(self, person: str, mood: str, good_moment: bool = True) -> str | None:
         """Return a style of humour to try, or None when a joke would be wrong or too much."""
         self._talk[person] = self._talk.get(person, 0) + 1
-        if mood in NO_JOKES_WHEN or self._talk[person] < TALK_BETWEEN_JOKES:
+        if not good_moment or mood in NO_JOKES_WHEN or self._talk[person] < TALK_BETWEEN_JOKES:
             return None
         style = self.humour.choose(person)
         if self.humour.estimate(person, style) < 0:
@@ -102,38 +107,3 @@ class Charisma:
 
     def saw_reaction(self, person: str, style: str, enjoyed: bool) -> None:
         self.humour.note(person, style, 1.0 if enjoyed else -1.0)
-
-
-@dataclass(frozen=True)
-class TouchLimits:
-    """Set by a qualified person for a specific robot and person. There is no default."""
-
-    max_force_newtons: float
-    max_speed_metres_per_second: float
-    approved_by: str
-
-    def __post_init__(self):
-        for value in (self.max_force_newtons, self.max_speed_metres_per_second):
-            if not math.isfinite(value) or value <= 0:
-                raise ValueError("touch limits must be positive numbers")
-        if not self.approved_by.strip():
-            raise ValueError("touch limits need the name of who approved them")
-
-
-def gentle_touch(
-    force: float,
-    wanted: float,
-    limits: TouchLimits | None,
-    consents: bool | None,
-    comfortable: bool | None,
-) -> float:
-    """Return the next force: build up slowly, let go at once.
-
-    Anything unknown counts as a no.
-    """
-    if limits is None or consents is not True or comfortable is not True:
-        return 0.0
-    if not (math.isfinite(force) and math.isfinite(wanted)):
-        return 0.0
-    gentle_increase = limits.max_force_newtons / 20
-    return max(0.0, min(wanted, force + gentle_increase, limits.max_force_newtons))

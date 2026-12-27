@@ -1,36 +1,47 @@
 """Command line for people: run it, answer it, stop it, and manage the task list."""
 
 import argparse
+import os
+import pwd
+import signal
 import sys
 import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from hashem.guard import Guard, GuardLine, serve
 from hashem.mind import Mind
+from hashem.safety import TouchLimits
 from hashem.tasks import TaskList
-from hashem.toy_world import ToyWorld
+from hashem.toy_world import ToyHands, ToyWorld
 
 
-def _mind(home: Path) -> Mind:
-    mind = Mind(ToyWorld(), home)
+def _mind(home: Path, guard: Guard | GuardLine) -> Mind:
+    mind = Mind(ToyWorld(), home, guard)
     mind.world.levels.update({s: d["scores"][-1] for s, d in mind.learner.skills.items()})
     return mind
 
 
 def demo() -> None:
-    """Play the aged care example, with an answer that comes four days late."""
+    """Play the aged care example, with an answer that comes four days late.
+
+    Everything runs in one process here, because the hands are pretend.
+    """
     with tempfile.TemporaryDirectory() as folder:
-        mind = _mind(Path(folder))
         now = datetime(2027, 1, 1, 9, tzinfo=timezone.utc)
         silent_until = now + timedelta(days=4)
-        for _ in range(80):
-            for line in mind.step(now):
+        guard = Guard(Path(folder) / "guard", ToyHands(), now=lambda: now)
+        guard.set_touch_limits(TouchLimits(2.0, 0.1, "nobody: made up for this demo"))
+        mind = _mind(Path(folder) / "mind", guard)
+        for _ in range(100):
+            for line in mind.step():
                 print(f"{now:%d %b %H:%M}  {line}")
             if now >= silent_until:
-                for question in mind.guidance.waiting():
-                    print(f"{now:%d %b %H:%M}  Matt (scripted) says yes to question {question['id']}")
-                    mind.guidance.answer(question["id"], True, "It helps people and is honest.")
-            if all(g["status"] in ("done", "declined") for g in mind.goals.values()):
+                for question in guard.questions():
+                    if question["answer"] is None:
+                        print(f"{now:%d %b %H:%M}  Matt (scripted) says yes to: {question['text']}")
+                        guard.answer(question["id"], True, "It helps people and is honest.")
+            if not mind.world.scene and all(g["status"] in ("done", "declined") for g in mind.goals.values()):
                 break
             now += timedelta(hours=3)
 
@@ -38,15 +49,26 @@ def demo() -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="hashem")
     parser.add_argument("--home", type=Path, default=Path(".hashem"), help="where memory is kept")
+    parser.add_argument("--guard-home", type=Path, help="where the guard keeps its files (default: HOME/guard)")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("demo", help="play the aged care example in the toy world")
     run = commands.add_parser("run", help="take steps in the toy world and remember them")
     run.add_argument("--steps", type=int, default=1)
+    run.add_argument("--guard", type=Path, metavar="SOCKET", help="use a separate guard that is already running")
+    guard = commands.add_parser("guard", help="run the separate guard, as its own account")
+    guard.add_argument("--mind-user", required=True, help="the only account it will listen to")
     commands.add_parser("questions", help="show what it is waiting to hear from you")
     answer = commands.add_parser("answer", help="answer one of its questions")
     answer.add_argument("id", type=int)
     answer.add_argument("answer", choices=["yes", "no"])
     answer.add_argument("reason", nargs="?", default="")
+    commands.add_parser("permissions", help="show the everyday things it may do")
+    withdraw = commands.add_parser("withdraw", help="take back a permission")
+    withdraw.add_argument("id", type=int)
+    limits = commands.add_parser("touch-limits", help="set touch limits, decided by a qualified person")
+    limits.add_argument("newtons", type=float)
+    limits.add_argument("metres_per_second", type=float)
+    limits.add_argument("--approved-by", required=True)
     commands.add_parser("stop", help="turn it off")
     commands.add_parser("resume", help="turn it back on")
 
@@ -69,34 +91,66 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         return _tasks(args) if args.command == "tasks" else _live(args)
-    except (ValueError, FileNotFoundError) as error:
+    except (ValueError, KeyError, OSError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
 
 
+KINDS = {
+    "moral": "moral question",
+    "principle": "new principle",
+    "action": "permission, once",
+    "everyday": "permission, until you withdraw it",
+}
+
+
 def _live(args) -> int:
-    switch = args.home / "STOP"
     if args.command == "demo":
         demo()
+        return 0
+    guard_home = args.guard_home or args.home / "guard"
+    if args.command == "run":
+        guard = GuardLine(args.guard) if args.guard else Guard(guard_home, ToyHands())
+        mind = _mind(args.home / "mind", guard)
+        for _ in range(args.steps):
+            print("\n".join(mind.step()))
+        return 0
+
+    # Everything below is for people, and changes the guard's own files.
+    if guard_home.exists() and guard_home.stat().st_uid != os.geteuid():
+        owner = pwd.getpwuid(guard_home.stat().st_uid).pw_name
+        raise ValueError(f"run this as the guard's account: sudo -u {owner} ...")
+    os.umask(0o077)
+    guard = Guard(guard_home, ToyHands())
+    if args.command == "guard":
+        signal.signal(signal.SIGTERM, signal.default_int_handler)  # so it lets go before it exits
+        try:
+            serve(guard, args.mind_user)
+        except KeyboardInterrupt:
+            pass
     elif args.command == "stop":
-        args.home.mkdir(parents=True, exist_ok=True)
-        switch.touch()
+        guard.stop.path.touch()
         print("Stopped.")
     elif args.command == "resume":
-        switch.unlink(missing_ok=True)
+        guard.stop.path.unlink(missing_ok=True)
         print("It can run again.")
-    elif args.command == "run":
-        mind = _mind(args.home)
-        for _ in range(args.steps):
-            print("\n".join(mind.step(datetime.now(timezone.utc))))
     elif args.command == "questions":
-        for question in _mind(args.home).guidance.waiting():
-            print(f"{question['id']}: {question['text']}")
+        for question in guard.questions():
+            if question["answer"] is None:
+                print(f"{question['id']} ({KINDS[question['kind']]}): {question['text']}")
+    elif args.command == "permissions":
+        for question in guard.questions():
+            if question["kind"] == "everyday" and question["answer"]:
+                print(f"{question['id']}: {question['text']}")
     elif args.command == "answer":
-        mind = _mind(args.home)
-        mind.guidance.answer(args.id, args.answer == "yes", args.reason)
-        mind.save()
+        guard.answer(args.id, args.answer == "yes", args.reason)
         print("Thank you.")
+    elif args.command == "withdraw":
+        guard.withdraw(args.id)
+        print("Withdrawn.")
+    elif args.command == "touch-limits":
+        guard.set_touch_limits(TouchLimits(args.newtons, args.metres_per_second, args.approved_by))
+        print("Touch limits set.")
     return 0
 
 
