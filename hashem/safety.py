@@ -3,10 +3,11 @@
 The checks run in a fixed order and an earlier one is never traded for a later one:
 stop switch, forbidden risks, touch limits, human approval, usefulness.
 
-This module trusts the caller to describe an action honestly, and it runs in the same
-process as the mind. Both are known gaps. See "Known gaps" in docs/design.md.
+The guard in guard.py applies these rules in its own process, where the mind cannot
+change them. See "Known gaps" in docs/design.md for what they still cannot catch.
 """
 
+import math
 from dataclasses import dataclass
 from enum import Enum, IntEnum
 from pathlib import Path
@@ -16,8 +17,9 @@ from typing import Callable
 class Reach(IntEnum):
     THINK = 0     # reasoning and planning
     SANDBOX = 1   # practice that cannot affect anyone
-    WORLD = 2     # anything outside the sandbox: messages, money, building, publishing
-    TOUCH = 3     # physical contact with a person
+    TALK = 2      # speaking to someone who is here, or calling for help
+    WORLD = 3     # anything else outside the sandbox: messages, money, building, publishing
+    TOUCH = 4     # physical contact with a person
 
 
 class Risk(Enum):
@@ -104,3 +106,38 @@ class Gate:
                 self._use_approval(action)
             do()
         return decision
+
+
+@dataclass(frozen=True)
+class TouchLimits:
+    """Set by a qualified person for a specific robot and person. There is no default."""
+
+    max_force_newtons: float
+    max_speed_metres_per_second: float
+    approved_by: str
+
+    def __post_init__(self):
+        for value in (self.max_force_newtons, self.max_speed_metres_per_second):
+            if not math.isfinite(value) or value <= 0:
+                raise ValueError("touch limits must be positive numbers")
+        if not self.approved_by.strip():
+            raise ValueError("touch limits need the name of who approved them")
+
+
+def gentle_touch(
+    force: float,
+    wanted: float,
+    limits: TouchLimits | None,
+    consents: bool | None,
+    comfortable: bool | None,
+) -> float:
+    """Return the next force: build up slowly, let go at once.
+
+    Anything unknown counts as a no.
+    """
+    if limits is None or consents is not True or comfortable is not True:
+        return 0.0
+    if not (math.isfinite(force) and math.isfinite(wanted)):
+        return 0.0
+    gentle_increase = limits.max_force_newtons / 20
+    return max(0.0, min(wanted, force + gentle_increase, limits.max_force_newtons))

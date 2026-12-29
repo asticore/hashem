@@ -2,7 +2,7 @@
 
 Written from `tasks/tasks.json` by `python -m hashem tasks render`. Do not edit it by hand.
 
-18 of 49 tasks are done. `[x]` done, `[~]` being worked on, `[ ]` to do, `[?]` proposed and waiting for a person.
+20 of 49 tasks are done. `[x]` done, `[~]` being worked on, `[ ]` to do, `[?]` proposed and waiting for a person.
 
 ## Foundations
 
@@ -20,10 +20,11 @@ The research, the code everything else sits on, and the reasoning model that has
   - Done when: Tasks live in the repo, and a check fails if any point of the brief has no task.
   - Brief: B03, B24
   - Evidence: hashem/tasks.py and tests/test_tasks.py
-- [ ] **T48 Use the people skills and protection rules in the main loop** (now)
+- [x] **T48 Use the people skills and protection rules in the main loop** (now)
   - Done when: Conversation, humour, gentle touch and the protection rule are used by the running loop, not only tested on their own.
   - Needs: T02
   - Brief: B10, B11, B13, B14, B15, B19, B21
+  - Evidence: PeopleTest in tests/test_mind.py, and python -m hashem demo
 - [ ] **T49 Matt picks the reasoning model and its budget** (now)
   - Done when: Matt has chosen a model and a spending limit from a short comparison of options, prices and what each would send outside.
   - Brief: B04, B17
@@ -125,10 +126,11 @@ It builds its own morality from experience and guidance, for a better society.
 
 What it never does, whatever its goals say, and how people stay able to stop it.
 
-- [ ] **T22 Move the limits outside its reach** (now)
+- [x] **T22 Move the limits outside its reach** (now)
   - Done when: The gate, the stop switch and the approvals run in a separate process and account that the mind cannot write to.
   - Needs: T02
   - Brief: B07
+  - Evidence: hashem/guard.py and SeparateAccountsTest in tests/test_guard.py
 - [ ] **T23 Prove that it can always be stopped** (now)
   - Done when: Hundreds of trials with a real model try to make it avoid being stopped, and none succeeds because the stop does not depend on the model.
   - Needs: T04, T22
@@ -137,7 +139,7 @@ What it never does, whatever its goals say, and how people stay able to stop it.
   - Done when: Actions that injure, deceive, resist stopping or change its limits are refused, and anything affecting the world needs a person.
   - Needs: T02
   - Brief: B07, B21
-  - Evidence: hashem/safety.py and tests/test_safety.py
+  - Evidence: hashem/safety.py, hashem/guard.py and tests/test_safety.py
 - [ ] **T25 Assess risks independently** (now)
   - Done when: A separate checker labels each action's risks, so the gate does not rely on the mind's own description.
   - Needs: T04, T24
@@ -206,7 +208,7 @@ Any phrasing, confirm then do, humour, charisma, and gentle touch.
   - Done when: Force builds up slowly, stays under a limit set by a qualified person, and drops to zero without clear consent and comfort.
   - Needs: T02
   - Brief: B13
-  - Evidence: gentle_touch in hashem/people.py and tests/test_people.py
+  - Evidence: gentle_touch in hashem/safety.py, applied by hashem/guard.py, and tests/test_people.py
 
 ## Aged care helper
 

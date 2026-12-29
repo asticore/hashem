@@ -1,6 +1,7 @@
 import unittest
 
-from hashem.people import TALK_BETWEEN_JOKES, Charisma, Conversation, TouchLimits, gentle_touch
+from hashem.people import TALK_BETWEEN_JOKES, Charisma, Conversation
+from hashem.safety import TouchLimits, gentle_touch
 
 
 def conversation():

@@ -27,6 +27,19 @@ class PatienceTest(unittest.TestCase):
         first = guidance.ask("moral", "x", "Is x right?", NOW)
         self.assertIs(guidance.ask("moral", "x", "Is x right?", NOW), first)
 
+    def test_an_everyday_permission_lasts_until_withdrawn(self):
+        guidance = Guidance("Matt")
+        action = Action("make tea", Reach.WORLD, risks=frozenset())
+        forever = Action("make tea", Reach.WORLD, reversible=False, risks=frozenset())
+        for each in (action, forever):
+            question = guidance.ask("everyday", each.key(), "May I?", NOW)
+            guidance.answer(question["id"], True)
+        guidance.use_approval(action)
+        self.assertTrue(guidance.is_approved(action))
+        self.assertFalse(guidance.is_approved(forever))
+        guidance.withdraw(1)
+        self.assertFalse(guidance.is_approved(action))
+
     def test_an_answer_cannot_be_overwritten(self):
         guidance = Guidance("Matt")
         guidance.ask("moral", "x", "Is x right?", NOW)

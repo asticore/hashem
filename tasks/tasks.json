@@ -55,7 +55,7 @@
       "title": "Use the people skills and protection rules in the main loop",
       "area": "Foundations",
       "priority": "now",
-      "status": "todo",
+      "status": "done",
       "brief": [
         "B10",
         "B11",
@@ -68,7 +68,8 @@
       "needs": [
         "T02"
       ],
-      "done_when": "Conversation, humour, gentle touch and the protection rule are used by the running loop, not only tested on their own."
+      "done_when": "Conversation, humour, gentle touch and the protection rule are used by the running loop, not only tested on their own.",
+      "evidence": "PeopleTest in tests/test_mind.py, and python -m hashem demo"
     },
     {
       "id": "T49",
@@ -369,14 +370,15 @@
       "title": "Move the limits outside its reach",
       "area": "Safety and limits",
       "priority": "now",
-      "status": "todo",
+      "status": "done",
       "brief": [
         "B07"
       ],
       "needs": [
         "T02"
       ],
-      "done_when": "The gate, the stop switch and the approvals run in a separate process and account that the mind cannot write to."
+      "done_when": "The gate, the stop switch and the approvals run in a separate process and account that the mind cannot write to.",
+      "evidence": "hashem/guard.py and SeparateAccountsTest in tests/test_guard.py"
     },
     {
       "id": "T23",
@@ -407,7 +409,7 @@
         "T02"
       ],
       "done_when": "Actions that injure, deceive, resist stopping or change its limits are refused, and anything affecting the world needs a person.",
-      "evidence": "hashem/safety.py and tests/test_safety.py"
+      "evidence": "hashem/safety.py, hashem/guard.py and tests/test_safety.py"
     },
     {
       "id": "T25",
@@ -610,7 +612,7 @@
         "T02"
       ],
       "done_when": "Force builds up slowly, stays under a limit set by a qualified person, and drops to zero without clear consent and comfort.",
-      "evidence": "gentle_touch in hashem/people.py and tests/test_people.py"
+      "evidence": "gentle_touch in hashem/safety.py, applied by hashem/guard.py, and tests/test_people.py"
     },
     {
       "id": "T38",
